@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-theme="neon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ghfind · discover GitHub repositories</title>
+<meta name="description" content="Search, discover and explore GitHub repositories, people, code and issues. Collections, alerts, charts, and a vertical discovery feed. No tracking.">
+<meta name="theme-color" content="#0b0a1a">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://avatars.githubusercontent.com https://img.shields.io; connect-src 'self' https://api.github.com https://hn.algolia.com; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="mesh" aria-hidden="true"><i></i><i></i><i></i></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<a class="skip" href="#app">Skip to content</a>
+
+<header class="top">
+  <a class="logo" href="#/" aria-label="ghfind home"><span class="logo-mark">g</span><b>ghfind</b></a>
+  <form id="gform" role="search">
+    <select id="gmode" aria-label="search type">
+      <option value="repos">📦 Repos</option><option value="users">👥 People</option>
+      <option value="code">🧬 Code</option><option value="issues">🐛 Issues</option>
+    </select>
+    <input id="gq" type="search" placeholder="Search GitHub…  ( / )" autocomplete="off" spellcheck="false" aria-label="search GitHub">
+  </form>
+  <nav id="nav" aria-label="main">
+    <a data-r="discover" href="#/discover"><span>🎬</span><em>Discover</em></a>
+    <a data-r="search" href="#/"><span>🔎</span><em>Search</em></a>
+    <a data-r="trending" href="#/trending"><span>🔥</span><em>Trending</em></a>
+    <a data-r="fame" href="#/fame"><span>👑</span><em>No. 1</em></a>
+    <a data-r="collections" href="#/collections"><span>📚</span><em>Library</em><i class="nb" id="b-lib"></i></a>
+    <a data-r="alerts" href="#/alerts"><span>🔔</span><em>Alerts</em><i class="nb" id="b-alerts"></i></a>
+  </nav>
+  <div class="tools">
+    <button id="askme" class="btn sm ghost" title="Tune your feed">✨ <span class="hide-s">Ask me</span></button>
+    <span id="rate" class="rate" title="GitHub API requests left"></span>
+    <button id="cmdk" class="iconbtn" title="Command palette (Ctrl/⌘ K)" aria-label="command palette">⌘</button>
+    <a class="iconbtn" href="#/settings" title="Settings" aria-label="settings">⚙</a>
+  </div>
+</header>
+
+<main id="app" tabindex="-1"></main>
+<div id="bulk" role="region" aria-label="selected repositories"></div>
+<noscript><p style="padding:2rem;color:#fff">ghfind needs JavaScript. It has no tracking and loads no third-party scripts.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

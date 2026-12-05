@@ -1,0 +1,33 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lua:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        lua: [lua5.1, lua5.3, lua5.4, luajit]
+    steps:
+      - uses: actions/checkout@v4
+      - name: install ${{ matrix.lua }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ${{ matrix.lua }}
+      - name: smoke test (offline, fake curl)
+        run: bash tests/smoke.sh ${{ matrix.lua }}
+
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: syntax check modules
+        run: for f in js/*.js; do node --input-type=module --check < "$f" || exit 1; done
+      - name: syntax check service worker
+        run: node --check sw.js
