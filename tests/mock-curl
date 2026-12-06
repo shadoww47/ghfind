@@ -1,0 +1,22 @@
+#!/bin/bash
+# fake curl for tests: logs argv, serves canned GitHub responses
+echo "$@" >> "${MOCK_LOG:-/dev/null}"
+url="${@: -1}"
+head=0; kfile=""
+args=("$@")
+for ((i=0;i<${#args[@]};i++)); do
+  [ "${args[$i]}" = "-I" ] && head=1
+  [ "${args[$i]}" = "-K" ] && kfile="${args[$((i+1))]}"
+done
+[ -n "$kfile" ] && cat "$kfile" >> "${MOCK_LOG:-/dev/null}"
+if [ $head = 1 ]; then
+  printf 'HTTP/2 200\r\nx-oauth-scopes: read:user, repo\r\nx-ratelimit-limit: 5000\r\nx-ratelimit-remaining: 4999\r\n\r\n'
+  exit 0
+fi
+case "$url" in
+  *rate*) printf '{"message":"API rate limit exceeded"}\n403';;
+  */readme) printf '# Title\nline two \x1b[31mred\x1b[0m\nline3\n\n200';;
+  *search/repositories*)
+    printf '{"total_count":2,"items":[{"full_name":"a/b-c","description":"hi \\ud83d\\ude00 there \\u001b[31mx","language":"Lua","stargazers_count":1500,"forks_count":3,"open_issues_count":1,"watchers_count":9,"size":2048,"created_at":"2020-01-02T00:00:00Z","updated_at":"2021-01-02T00:00:00Z","pushed_at":"2022-01-02T00:00:00Z","homepage":null,"default_branch":"main","license":{"spdx_id":"MIT"},"archived":false,"fork":false,"topics":["cli","tui"]},{"full_name":"x/y; rm -rf ~","description":null,"stargazers_count":1}]}\n200';;
+  *) printf '{"message":"Not Found"}\n404';;
+esac

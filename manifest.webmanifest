@@ -1,0 +1,23 @@
+{
+  "name": "ghfind",
+  "short_name": "ghfind",
+  "description": "Discover GitHub repositories, people, code and issues.",
+  "start_url": "./#/",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0a1a",
+  "theme_color": "#0b0a1a",
+  "categories": ["developer", "productivity"],
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "shortcuts": [
+    { "name": "Discover feed", "url": "./#/discover" },
+    { "name": "Trending", "url": "./#/trending" },
+    { "name": "Library", "url": "./#/collections" },
+    { "name": "Hall of Fame", "url": "./#/fame" }
+  ]
+}
