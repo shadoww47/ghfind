@@ -27,6 +27,8 @@ website with discovery feeds, search, collections, comparisons, and more.
 - **Website:** a static JavaScript app that runs in a browser, with no build
   step or tracking. It can be hosted on GitHub Pages.
 
+
+
 ## Contents
 
 - [CLI](#cli)
